@@ -3,6 +3,7 @@ package simdlab
 import (
 	"fmt"
 	"simd"
+	"simd/archsimd"
 )
 
 func SumScalar(xs []float32) float32 {
@@ -87,7 +88,7 @@ func BitSIMD() {
 	a := simd.LoadUint8s(s)
 	fmt.Println("Len", a.Len())
 
-	var ts byte = 'm'
+	var ts byte = 'o'
 	t := simd.BroadcastUint8s(ts)
 	e := a.Equal(t)
 
@@ -114,5 +115,15 @@ func BitSIMD() {
 		fmt.Println(m)
 		fmt.Println(st)
 	}
+
+}
+
+func ArchSimd() {
+	var v simd.Float32s
+	fmt.Printf("Len=%d type=%T\n", v.Len(), v.ToArch())
+
+	var a4 archsimd.Float32x4
+
+	fmt.Printf("archsimd.Float32x4 Len=%d\n", a4.Len())
 
 }
